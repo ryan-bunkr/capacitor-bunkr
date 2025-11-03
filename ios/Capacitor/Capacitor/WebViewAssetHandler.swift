@@ -78,11 +78,7 @@ open class WebViewAssetHandler: NSObject, WKURLSchemeHandler {
                 try fileHandle.close()
             } else {
                 if !stringToLoad.contains("cordova.js") {
-                    if isMediaExtension(pathExtension: url.pathExtension) {
-                        data = try Data(contentsOf: fileUrl, options: Data.ReadingOptions.mappedIfSafe)
-                    } else {
-                        data = try Data(contentsOf: fileUrl)
-                    }
+                    data = try Data(contentsOf: fileUrl, options: Data.ReadingOptions.mappedIfSafe)
                 }
                 let urlResponse = URLResponse(url: localUrl, mimeType: mimeType, expectedContentLength: data.count, textEncodingName: nil)
                 let httpResponse = HTTPURLResponse(url: localUrl, statusCode: 200, httpVersion: nil, headerFields: headers)
